@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -174,8 +174,29 @@
 
   <section id="projects" class="section span-12">
     <h2>Certifications &amp; Projets</h2>
+    <div class="filters" role="group" aria-label="Filtrer les projets">
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Tout</button>
+      <button type="button" class="filter" data-filter="perso" aria-pressed="false">Projets perso</button>
+      <button type="button" class="filter" data-filter="academic" aria-pressed="false">Projets académiques</button>
+      <button type="button" class="filter" data-filter="cert" aria-pressed="false">Certifications</button>
+    </div>
     <div class="cards">
-      <article class="card">
+      <article class="card" data-cat="academic">
+        <div class="card-head">
+          <h3>Cysec AI — Challenge Projets d'Entreprendre 2026</h3>
+          <span class="timeline-date">Novembre 2026</span>
+        </div>
+        <p>Projet d'entreprise innovante dans le numérique, imaginé, développé et pitché en 5 jours en équipe de 5 : une plateforme souveraine de gestion du risque humain en cybersécurité. Elle forme les employés (cours courts, quiz, assistant IA qui cite ses sources), mesure le risque par personne et par service, et déclenche automatiquement une formation de rattrapage après un test de phishing raté. Étude de marché, business model SaaS, prévisionnel sur 5 ans et pitch devant jury. Mon rôle : pôle technique, interface utilisateur.</p>
+        <ul class="card-tech">
+          <li>Vite</li><li>FastAPI</li><li>PostgreSQL</li><li>RAG</li><li>Gemini</li><li>SSO SAML</li><li>JWT</li><li>Business plan</li>
+        </ul>
+        <div class="card-links">
+          <a class="card-link" href="assets/Pitch_Cysec_AI.pdf" target="_blank" rel="noopener">Voir le pitch (PDF) →</a>
+          <a class="card-link" href="assets/Executive_summary_Cysec_AI.pdf" target="_blank" rel="noopener">Voir l'executive summary (PDF) →</a>
+        </div>
+        <p class="card-loc">Évry-Courcouronnes — ENSIIE × Télécom SudParis × IMT Business School</p>
+      </article>
+      <article class="card" data-cat="academic">
         <div class="card-head">
           <h3>Simulateur de particules dans un environnement</h3>
           <span class="timeline-date">Printemps 2026</span>
@@ -187,7 +208,7 @@
         <a class="card-link" href="https://github.com/omar-dahman/simulateur-particules" target="_blank" rel="noopener">Voir le code (GitHub) →</a>
         <p class="card-loc">ENSIIE — Projet PRIN12 (travail de groupe)</p>
       </article>
-      <article class="card">
+      <article class="card" data-cat="academic">
         <div class="card-head">
           <h3>TIPE — Recharge par induction des véhicules électriques</h3>
           <span class="timeline-date">Août 2024 — Juillet 2025</span>
@@ -199,7 +220,7 @@
         <a class="card-link" href="assets/Presentation_TIPE_Omar_DAHMAN.pdf" target="_blank" rel="noopener">Voir la présentation (PDF) →</a>
         <p class="card-loc">Lyon, FR — CPGE Lycée du Parc</p>
       </article>
-      <article class="card">
+      <article class="card" data-cat="cert">
         <div class="card-head">
           <h3>Introduction to Cyber Security Pathway</h3>
           <span class="timeline-date">Août 2023</span>
@@ -207,7 +228,7 @@
         <p>Certification TryHackMe couvrant les fondamentaux de la cybersécurité offensive et défensive.</p>
         <a class="card-link" href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-2MF6ZAAWXB.pdf" target="_blank" rel="noopener">Voir la certification (PDF) →</a>
       </article>
-      <article class="card">
+      <article class="card" data-cat="cert">
         <div class="card-head">
           <h3>Pre Security Pathway</h3>
           <span class="timeline-date">Juillet 2023</span>
@@ -216,6 +237,7 @@
         <a class="card-link" href="https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-TCPQTWSSPC.pdf" target="_blank" rel="noopener">Voir la certification (PDF) →</a>
       </article>
     </div>
+    <p class="filter-empty" hidden>Aucun élément dans cette catégorie pour le moment.</p>
   </section>
 
   <section id="skills" class="section span-12">
@@ -248,6 +270,6 @@
   <p>© <span id="year"></span> Omar DAHMAN</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

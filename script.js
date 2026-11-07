@@ -12,3 +12,24 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
     }
   });
 });
+
+const filterButtons = document.querySelectorAll('.filter');
+const projectCards = document.querySelectorAll('.cards .card');
+const filterEmpty = document.querySelector('.filter-empty');
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.filter;
+    filterButtons.forEach((b) => {
+      b.classList.toggle('is-active', b === btn);
+      b.setAttribute('aria-pressed', b === btn);
+    });
+    let visible = 0;
+    projectCards.forEach((card) => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    filterEmpty.hidden = visible > 0;
+  });
+});

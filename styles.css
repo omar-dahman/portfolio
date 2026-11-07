@@ -322,6 +322,28 @@ main > .span-5 { align-self: stretch; }
 
 .timeline p:not(.timeline-loc) { margin: 6px 0 0; }
 
+/* Filtres projets */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+
+.filter {
+  padding: 6px 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s, background .12s;
+}
+.filter:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+.filter.is-active { background: var(--accent); transform: translateY(4px); box-shadow: none; }
+
+.card[hidden] { display: none; }
+.filter-empty { margin: 0; color: var(--text-muted); font-style: italic; }
+
 /* Cartes projets */
 .cards {
   display: grid;
@@ -369,6 +391,9 @@ main > .span-5 { align-self: stretch; }
   font-weight: 700;
   font-size: 0.98rem;
 }
+.card-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: auto; }
+.card-links .card-link { margin-top: 0; }
+
 .timeline .card-link { display: inline-block; margin: 4px 22px 0 0; }
 
 /* Compétences */
