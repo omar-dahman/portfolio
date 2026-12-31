@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -187,8 +187,12 @@
       <button type="button" class="filter" data-filter="perso" aria-pressed="false">Personal projects</button>
       <button type="button" class="filter" data-filter="academic" aria-pressed="false">Academic projects</button>
       <button type="button" class="filter" data-filter="cert" aria-pressed="false">Certifications</button>
+      <div class="carousel-nav" role="group" aria-label="Scroll projects" hidden>
+        <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous projects">←</button>
+        <button type="button" class="carousel-btn" data-dir="1" aria-label="Next projects">→</button>
+      </div>
     </div>
-    <div class="cards">
+    <div class="cards" tabindex="0" role="region" aria-label="Project list, scrollable">
       <article class="card" data-cat="perso">
         <div class="card-head">
           <h3>Medical deserts in Tunisia — mapping access to healthcare</h3>
@@ -316,6 +320,6 @@
   <p>© <span id="year"></span> Omar DAHMAN</p>
 </footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

@@ -347,11 +347,46 @@ main > .span-5 { align-self: stretch; }
 .card[hidden] { display: none; }
 .filter-empty { margin: 0; color: var(--text-muted); font-style: italic; }
 
-/* Cartes projets */
-.cards {
+/* Flèches du carrousel */
+.carousel-nav { display: flex; gap: 10px; margin-left: auto; }
+.carousel-nav[hidden] { display: none; }
+
+.carousel-btn {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 4px 0 var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s, opacity .12s;
+}
+.carousel-btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+.carousel-btn:disabled { background: var(--surface); opacity: .35; cursor: default; transform: none; box-shadow: 0 4px 0 var(--ink); }
+
+/* Cartes projets : une seule ligne qui défile horizontalement */
+.cards {
+  --gap: 22px;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 6px 0 12px;   /* place pour l'ombre et le survol des cartes */
+}
+.cards::-webkit-scrollbar { display: none; }
+.cards > .card {
+  flex: 0 0 calc((100% - var(--gap)) / 2);
+  min-width: 0;
+  scroll-snap-align: start;
 }
 
 .card {
@@ -469,6 +504,6 @@ main > .span-5 { align-self: stretch; }
   .hero-art { width: 150px; align-self: flex-end; margin-top: -8px; }
   .section { padding: 24px 20px 28px; }
   .section h2 { font-size: 1.6rem; }
-  .cards { grid-template-columns: 1fr; }
+  .cards > .card { flex-basis: 100%; }
   .stat-num { font-size: 2rem; }
 }

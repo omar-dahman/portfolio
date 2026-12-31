@@ -17,6 +17,33 @@ const filterButtons = document.querySelectorAll('.filter');
 const projectCards = document.querySelectorAll('.cards .card');
 const filterEmpty = document.querySelector('.filter-empty');
 
+/* Carrousel des projets */
+const track = document.querySelector('.cards');
+const carouselNav = document.querySelector('.carousel-nav');
+const [prevBtn, nextBtn] = carouselNav.querySelectorAll('.carousel-btn');
+
+function updateArrows() {
+  const max = track.scrollWidth - track.clientWidth;
+  carouselNav.hidden = max <= 2;
+  prevBtn.disabled = track.scrollLeft <= 2;
+  nextBtn.disabled = track.scrollLeft >= max - 2;
+}
+
+[prevBtn, nextBtn].forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({
+      left: Number(btn.dataset.dir) * (track.clientWidth + gap),
+      behavior: reduce ? 'auto' : 'smooth',
+    });
+  });
+});
+
+track.addEventListener('scroll', updateArrows, { passive: true });
+window.addEventListener('resize', updateArrows);
+updateArrows();
+
 filterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     const cat = btn.dataset.filter;
@@ -31,5 +58,7 @@ filterButtons.forEach((btn) => {
       if (show) visible++;
     });
     filterEmpty.hidden = visible > 0;
+    track.scrollTo({ left: 0, behavior: 'instant' });
+    updateArrows();
   });
 });
